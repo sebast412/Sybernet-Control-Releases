@@ -4,19 +4,29 @@ Este es el canal de descargas de Sybernet Control para cibercafés. El código f
 
 [Descargar la última versión](https://github.com/sebast412/Sybernet-Control-Releases/releases/latest) · [Guía de instalación](https://github.com/sebast412/Sybernet-Control-Releases/releases/latest/download/LEEME.md) · [Recuperación](https://github.com/sebast412/Sybernet-Control-Releases/releases/latest/download/RECUPERACION.md)
 
-## Novedades de [1.9.0](https://github.com/sebast412/Sybernet-Control-Releases/releases/tag/v1.9.0)
+## Novedades de [1.9.1](https://github.com/sebast412/Sybernet-Control-Releases/releases/tag/v1.9.1)
 
-- El mostrador espera a que el servidor local esté disponible antes de abrir el panel. En **Control** puede elegir tarjetas o lista. El borde y la etiqueta de cada PC indican su estado.
-- En **Impresiones → Personal** puede consultar por día y por PC las impresiones internas. Estas caras figuran en el uso de la impresora y quedan fuera de las cuentas de clientes, ventas y caja.
-- **Encendido por red** permite intentar reactivar una PC de alquiler o de personal desde el mostrador. La principal y el agente deben tener la versión 1.9.0 o una posterior compatible.
+- La principal descarga la actualización en segundo plano. **Configuración → Principal** indica si está esperando el cierre de caja, un acceso de personal, una sesión, una impresión o una actualización de PC.
+- Al encender, la principal puede comprobar de nuevo una descarga completa e instalarla antes de la siguiente apertura automática, incluso sin Internet. Desde 1.9.1, busca versiones al iniciar y cada 30 minutos. Si la consulta falla, reintenta después de dos minutos.
+- **Equipos** distingue las PC que necesitan una instalación local por única vez. Las estaciones compatibles de personal se actualizan por red al quedar libres. Cada estación de alquiler requiere autorización del propietario por versión.
+- En una estación de personal bloqueada y en reposo, si la memoria sigue escasa, el agente devuelve a Windows la RAM libre que él mismo pueda ceder. Puede recuperar 0 MB. Conserva las aplicaciones, los programas instalados y los archivos de trabajo.
+- Las impresiones de personal siguen visibles por día y PC en **Impresiones → Personal** y quedan fuera de las cuentas de clientes, las ventas y la caja.
 
 ## Actualizar el local
 
-1. Finalice sesiones, accesos de personal e impresiones. Concilie las cuentas y cierre la caja. Verifique el respaldo de los datos, la configuración y la identidad del local. Confirme qué equipos están marcados como personal.
-2. La principal estándar compatible de 1.8.0 busca la actualización al iniciar y cada seis horas. Para consultar antes, pulse **Buscar ahora** en **Configuración**. La instalación espera el respaldo verificado, la caja cerrada y el local libre. Desde 1.7.2 o anterior, abra una vez **INICIAR-SYBERNET.exe** en el mostrador.
-3. Compruebe en **Configuración** la versión instalada. En **Actualización de las PC**, verifique que estén preparados los agentes x86 y x64. La principal los distribuye por la red local.
-4. En **Equipos**, el propietario elige **Autorizar al quedar libre** para cada PC de alquiler y versión. Pruebe primero una estación libre. Compruebe que vuelve a conectarse bloqueada y con el mismo número.
-5. Las PC de personal compatibles se programan solas y esperan a que terminen el acceso de trabajo y las impresiones. Las estaciones anteriores a 1.7.0 o sin actualizador remoto necesitan el instalador local de su arquitectura.
+1. Guarde los trabajos y termine los alquileres, accesos de personal e impresiones. Concilie los cobros, cierre la caja y verifique el respaldo con la configuración y la identidad del local. Confirme qué PC tienen asignado el uso de personal.
+2. Deje encendida la principal con Internet. Las versiones 1.8.0 y 1.9.0 buscan al arrancar y cada seis horas. Para adelantar esa consulta, use **Configuración → Principal → Buscar ahora**. Espere el reinicio y compruebe que figura **1.9.1**. Si el panel aún muestra la versión anterior, recárguelo. Si la principal indica instalación manual o tiene 1.7.2 o anterior, abra [INICIAR-SYBERNET.exe](https://github.com/sebast412/Sybernet-Control-Releases/releases/download/v1.9.1/INICIAR-SYBERNET.exe) una vez en el mostrador.
+3. Revise el paquete firmado en **Configuración → Actualización de las PC**. La principal lo distribuye por la red local. En personal compatible, use **Bloquear al salir** al terminar la jornada. En alquiler, pruebe primero una PC libre con **Equipos → Autorizar al quedar libre**.
+4. En cada PC compruebe la nueva versión, la conexión, el número, el uso asignado y la pantalla de espera. Mantenga la prueba supervisada.
+
+### Si Equipos muestra un agente 1.6.4
+
+Ese agente carece del actualizador por red. Después de actualizar la principal, elija **Equipos → Guardar instalador**. Si necesita llevarlo en una USB, el mismo archivo sirve para varias estaciones de la misma arquitectura.
+
+- Para Windows de 64 bits use el [instalador x64](https://github.com/sebast412/Sybernet-Control-Releases/releases/download/v1.9.1/INSTALAR-EN-ESTA-PC-x64.exe).
+- Para Windows de 32 bits use el [instalador x86](https://github.com/sebast412/Sybernet-Control-Releases/releases/download/v1.9.1/INSTALAR-EN-ESTA-PC-x86.exe).
+
+Con el escritorio accesible y sin trabajo pendiente, ejecute el archivo en la estación y autorice el cambio en Windows. Compruebe el número de PC que reconoce y elija **Actualizar ahora**. Puede pasar directamente a 1.9.1. Conserve el registro existente. Si pide una nueva alta o no reconoce la PC, deténgase y consulte al técnico. No use el desinstalador para actualizar.
 
 ## Probar el encendido en una PC
 
